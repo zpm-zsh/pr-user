@@ -29,7 +29,7 @@
       "description": "Regular user: orange symbol.",
       "sample": [
         {
-          "text": " {PR_USER_SYMBOL}",
+          "text": "{PR_USER_SYMBOL}",
           "style": [
             "orange",
             "bold"
@@ -42,7 +42,7 @@
       "description": "Root: red symbol.",
       "sample": [
         {
-          "text": " {PR_USER_ROOT_SYMBOL}",
+          "text": "{PR_USER_ROOT_SYMBOL}",
           "style": [
             "red",
             "bold"
