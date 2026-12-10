@@ -14,9 +14,9 @@ typeset -g pr_user
 
 _pr_user() {
   if [[ "$EUID" == 0 ]]; then
-    pr_user=" %{${c[red]}${c[bold]}%}$PR_USER_ROOT_SYMBOL%{${c[reset]}%}"
+    pr_user=" %{${c[red]}${c[bold]}%}${PR_USER_ROOT_SYMBOL//\%/%%}%{${c[reset]}%}"
   else
-    pr_user=" %{${c[orange]}${c[bold]}%}$PR_USER_SYMBOL%{${c[reset]}%}"
+    pr_user=" %{${c[orange]}${c[bold]}%}${PR_USER_SYMBOL//\%/%%}%{${c[reset]}%}"
   fi
 }
 
