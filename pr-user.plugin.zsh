@@ -3,8 +3,19 @@
 0="${${ZERO:-${0:#$ZSH_ARGZERO}}:-${(%):-%N}}"
 0="${${(M)0:#/*}:-$PWD/$0}"
 
-typeset -g pr_user=" %{${c[orange]}${c[bold]}%}$%{${c[reset]}%}"
+: ${PR_USER_SYMBOL:='$'}
+: ${PR_USER_ROOT_SYMBOL:='#'}
 
-if [[ "$EUID" == 0 ]]; then
-  pr_user=" %{${c[red]}${c[bold]}%}#%{${c[reset]}%}"
-fi
+typeset -g pr_user
+
+_pr_user() {
+  if [[ "$EUID" == 0 ]]; then
+    pr_user=" %{${c[red]}${c[bold]}%}$PR_USER_ROOT_SYMBOL%{${c[reset]}%}"
+  else
+    pr_user=" %{${c[orange]}${c[bold]}%}$PR_USER_SYMBOL%{${c[reset]}%}"
+  fi
+}
+
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _pr_user
+_pr_user

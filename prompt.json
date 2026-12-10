@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-user",
+  "name": "User",
+  "description": "Prompt symbol that tells a regular user from root.",
+  "target": "segment",
+  "variable": "pr_user",
+  "async": false,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors"
+    ]
+  },
+  "settings": {
+    "PR_USER_SYMBOL": {
+      "type": "string",
+      "default": "$",
+      "description": "Prompt symbol for a regular user."
+    },
+    "PR_USER_ROOT_SYMBOL": {
+      "type": "string",
+      "default": "#",
+      "description": "Prompt symbol for root."
+    }
+  },
+  "variants": [
+    {
+      "id": "user",
+      "description": "Regular user: orange symbol.",
+      "sample": [
+        {
+          "text": " {PR_USER_SYMBOL}",
+          "style": [
+            "orange",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "root",
+      "description": "Root: red symbol.",
+      "sample": [
+        {
+          "text": " {PR_USER_ROOT_SYMBOL}",
+          "style": [
+            "red",
+            "bold"
+          ]
+        }
+      ]
+    }
+  ]
+}
