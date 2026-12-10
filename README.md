@@ -8,6 +8,15 @@ Plugin will create a global variable that can be displayed in prompts.
 PROMPT='$pr_user ...REST OF PROMPT'
 ```
 
+## Settings
+
+Set these before the prompt is drawn; they are read on every prompt.
+
+| Variable | Default | Description |
+|---|---|---|
+| `PR_USER_SYMBOL` | `$` | Symbol for a regular user |
+| `PR_USER_ROOT_SYMBOL` | `#` | Symbol for root |
+
 ## Prerequisites
 
 #### This plugin depends on [zsh-colors](https://github.com/zpm-zsh/colors).
