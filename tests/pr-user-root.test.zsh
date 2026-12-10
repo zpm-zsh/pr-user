@@ -9,7 +9,7 @@ if (( EUID != 0 )); then
   exec unshare -Ur zsh "${(%):-%N}"
 fi
 
-source "${PROMPT_BUILDER:-$HOME/Projects/GitHub/zpm-zsh/prompt-builder}/ci/harness.zsh"
+source "${PROMPT_BUILDER:?set PROMPT_BUILDER to a zpm-zsh/prompt-builder checkout}/ci/harness.zsh"
 
 load_plugin colors
 load_plugin pr-user
