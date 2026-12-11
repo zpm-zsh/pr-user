@@ -4,6 +4,7 @@
   "name": "User",
   "description": "Prompt symbol that tells a regular user from root.",
   "target": "segment",
+  "side": "left",
   "variable": "pr_user",
   "async": false,
   "requires": {
@@ -25,6 +26,22 @@
   },
   "variants": [
     {
+      "id": "root",
+      "description": "Root: red symbol.",
+      "when": {
+        "root": true
+      },
+      "sample": [
+        {
+          "text": "{PR_USER_ROOT_SYMBOL}",
+          "style": [
+            "red",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
       "id": "user",
       "description": "Regular user: orange symbol.",
       "sample": [
@@ -32,19 +49,6 @@
           "text": "{PR_USER_SYMBOL}",
           "style": [
             "orange",
-            "bold"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "root",
-      "description": "Root: red symbol.",
-      "sample": [
-        {
-          "text": "{PR_USER_ROOT_SYMBOL}",
-          "style": [
-            "red",
             "bold"
           ]
         }
