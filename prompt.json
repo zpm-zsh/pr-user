@@ -4,6 +4,7 @@
   "name": "User",
   "description": "Prompt symbol that tells a regular user from root.",
   "target": "segment",
+  "side": "left",
   "variable": "pr_user",
   "async": false,
   "requires": {
